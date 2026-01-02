@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="auth-container">
+        <div id="login-form">
+            <h2>Login</h2>
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="login()">Login</button>
+            <p><a href="#" onclick="showRegister()">Create Account</a></p>
+        </div>
+        <div id="register-form" style="display: none;">
+            <h2>Register</h2>
+            <input type="text" id="reg-username" placeholder="Username">
+            <input type="password" id="reg-password" placeholder="Password">
+            <button onclick="register()">Register</button>
+            <p><a href="#" onclick="showLogin()">Back to Login</a></p>
+        </div>
+    </div>
+
+    <div id="app-container" style="display: none;">
+        <header>
+            <h1>Expense Tracker</h1>
+            <div>
+                <span id="connection-status" class="connected">●</span>
+                <button onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="expense-form">
+            <input type="number" id="amount" placeholder="Amount" step="0.01">
+            <input type="text" id="description" placeholder="Description">
+            <select id="category">
+                <option value="food">Food</option>
+                <option value="transport">Transport</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="utilities">Utilities</option>
+                <option value="other">Other</option>
+            </select>
+            <button onclick="addExpense()">Add Expense</button>
+        </div>
+
+        <div class="analytics-dashboard">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Total Transactions</h4>
+                    <div class="stat-value" id="transaction-count">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Monthly Average</h4>
+                    <div class="stat-value" id="monthly-avg">$0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Top Category</h4>
+                    <div class="stat-value" id="top-category">-</div>
+                </div>
+                <div class="stat-card">
+                    <h4>This Month</h4>
+                    <div class="stat-value" id="current-month">$0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-container">
+            <div class="chart-section">
+                <h3>Category Distribution</h3>
+                <canvas id="pie-chart" width="300" height="200"></canvas>
+            </div>
+            <div class="chart-section">
+                <h3>Monthly Trends</h3>
+                <canvas id="trend-chart" width="400" height="200"></canvas>
+            </div>
+        </div>
+
+        <div class="filters">
+            <select id="category-filter">
+                <option value="all">All Categories</option>
+                <option value="food">Food</option>
+                <option value="transport">Transport</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="utilities">Utilities</option>
+                <option value="other">Other</option>
+            </select>
+            <input type="month" id="month-filter">
+            <button onclick="applyFilters()">Filter</button>
+            <button onclick="clearFilters()">Clear</button>
+        </div>
+
+        <div class="expense-list">
+            <div class="list-header">
+                <h3>Transactions (<span id="filtered-count">0</span>)</h3>
+                <div class="list-controls">
+                    <input type="text" id="search" placeholder="Search..." onkeyup="searchExpenses()">
+                    <select id="sort-by" onchange="sortExpenses()">
+                        <option value="date-desc">Newest First</option>
+                        <option value="date-asc">Oldest First</option>
+                        <option value="amount-desc">Highest Amount</option>
+                        <option value="amount-asc">Lowest Amount</option>
+                    </select>
+                </div>
+            </div>
+            <div id="expenses-container">
+                <ul id="expenses"></ul>
+                <div id="load-more" onclick="loadMoreExpenses()" style="display: none;">
+                    <button>Load More</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
